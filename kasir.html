@@ -1,0 +1,210 @@
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>
+  Waktu Seduh
+</title>
+<script src="https://cdn.tailwindcss.com">
+</script>
+
+<!-- Favicons -->
+<link href="image/Logo.png" rel="icon">
+<link href="image/Logo.png" rel="apple-touch-icon">
+
+<!-- CSS Eksternal -->
+<link rel="stylesheet" href="assets/css/style.css">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Times+New+Roman&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+<body class="bg-[#f7f7f7] min-h-screen flex flex-col">
+<!-- Top Navbar -->
+<header class="bg-[#222222] text-white flex items-center justify-between px-4 h-12">
+  <div class="flex items-center space-x-3">
+  <button aria-label="Menu" class="focus:outline-none" id="menuToggle">
+    <i class="fas fa-bars text-lg">
+    </i>
+  </button>
+  <span>
+    Book a Table
+  </span>
+  </div>
+  <div class="flex items-center space-x-2">
+  <img alt="Waktu Seduh red logo icon" class="w-6 h-6" height="40" src="image/Logo.png" width="40"/>
+  <span class="font-extrabold text-white text-lg tracking-tight">
+    WAKTU
+    <span class="text-red-600">
+    SEDUH
+    </span>
+  </span>
+  </div>
+  <button aria-label="Order Baru" class="flex items-center space-x-1 text-white focus:outline-none" id="orderBaruBtn">
+  <i class="fas fa-shopping-cart">
+  </i>
+  <span>
+    Order Baru
+  </span>
+  </button>
+</header>
+<main class="flex flex-1 overflow-hidden">
+  <!-- Left Sidebar Kategori -->
+  <nav class="w-40 bg-[#f0f0f0] border-r border-gray-300 flex flex-col select-none" id="sidebar">
+  <div class="bg-[#b80000] text-white  font-bold uppercase px-4 py-2">
+    KATEGORI
+  </div>
+  <button class="kategori-btn flex justify-between items-center bg-[#b80000] text-white px-4 py-3 border-b border-gray-300 focus:outline-none" data-category="semua" type="button">
+    <span>
+    Semua
+    </span>
+  </button>
+  <button class="kategori-btn text-[#222222] px-4 py-3 border-b border-gray-300 text-left focus:outline-none" data-category="makanan" type="button">
+    Makanan
+  </button>
+  <button class="kategori-btn text-[#222222] px-4 py-3 border-b border-gray-300 text-left focus:outline-none" data-category="snack" type="button">
+    Snack
+  </button>
+  <button class="kategori-btn text-[#222222] px-4 py-3 border-b border-gray-300 text-left focus:outline-none" data-category="coffee" type="button">
+    Coffee
+  </button>
+  <button class="kategori-btn text-[#222222] px-4 py-3 border-b border-gray-300 text-left focus:outline-none" data-category="non coffee" type="button">
+    Non Coffee
+  </button>
+  <button id="backToHomeBtn" type="button">
+    <i class="fas fa-arrow-left"></i> Kembali
+  </button>
+  </nav>
+  <!-- Middle Content -->
+  <section class="flex-1 flex flex-col p-4 overflow-y-auto">
+  <!-- Search and View -->
+  <div class="flex items-center space-x-2 mb-4">
+    <div class="relative flex-1 max-w-md">
+    <input class="w-full border border-gray-300 rounded px-3 py-1.5 italic text-gray-500 focus:outline-none focus:ring-1 focus:ring-red-600" id="searchInput" placeholder="Cari Produk" type="text"/>
+    <i class="fas fa-search absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
+    </i>
+    </div>
+    <button aria-label="View list" class="text-gray-600 hover:text-red-600 focus:outline-none" id="viewListBtn">
+    <i class="fas fa-list text-lg">
+    </i>
+    </button>
+    <button aria-label="View grid" class="text-gray-600 hover:text-red-600 focus:outline-none" id="viewGridBtn">
+    <i class="fas fa-th-large text-lg">
+    </i>
+    </button>
+  </div>
+  <!-- Product Grid -->
+  <div class="grid grid-cols-3 gap-3" id="productGrid" role="list">
+    <!-- Products will be dynamically inserted here -->
+  </div>
+  </section>
+  <!-- Right Sidebar Order Summary -->
+  <aside class="w-72 bg-white border-l border-gray-300 flex flex-col">
+  <div class="bg-[#b80000] text-white font-semibold flex items-center justify-between px-4 py-2">
+    <div class="flex items-center space-x-2">
+      <div class="flex flex-col leading-tight">
+        <span id="table-number">No. Meja: 15</span>
+        <span id="cashier-name">Kasir   : Sadiq</span>
+      </div>
+      </div>
+    </div>
+  </div>
+  <hr>
+  <div class="bg-[#b80000] text-white text-sm text-center font-semibold flex items-center justify-center px-4 py-2">
+    <div class="flex items-center space-x-2">
+      <span>Daftar pesanan</span>
+    </div>
+  </div>
+  <div class="flex-1 overflow-y-auto divide-y divide-gray-300" id="orderList" role="list">
+    <!-- Order items will be dynamically inserted here -->
+  </div>
+  <div class="bg-[#f0f0f0] px-4 py-2  text-gray-700 space-y-1">
+    <div class="flex justify-between">
+    <span>
+      Subtotal
+    </span>
+    <span id="subtotalAmount">
+      Rp 0
+    </span>
+    </div>
+    <div class="flex justify-between">
+    <span>
+      Pajak (5%)
+    </span>
+    <span id="taxAmount">
+      Rp 0
+    </span>
+    </div>
+  </div>
+  <div class="px-4 py-2 font-bold flex justify-between border-b border-gray-300" id="totalSection">
+    <span>
+    TOTAL
+    </span>
+    <span class="text-lg" id="totalAmount">
+    Rp 0
+    </span>
+  </div>
+  <div class="px-4 py-3 space-y-2">
+    <button class="w-full flex items-center justify-center space-x-2 border border-gray-300 rounded text-gray-600  font-semibold py-2 hover:bg-gray-100 focus:outline-none" type="button" id="saveOrderBtn">
+    <i class="fas fa-save">
+    </i>
+    <span>
+      SIMPAN
+    </span>
+    </button>
+    <button class="w-full flex items-center justify-center space-x-2 border border-gray-300 rounded text-gray-600  font-semibold py-2 hover:bg-gray-100 focus:outline-none" type="button" id="deleteOrderBtn">
+    <i class="fas fa-trash-alt">
+    </i>
+    <span>
+      HAPUS
+    </span>
+    </button>
+    <button class="w-full bg-[#b80000] text-white  font-bold uppercase py-2 rounded hover:bg-[#a10000] focus:outline-none" type="button" id="payOrderBtn">
+    BAYAR
+    </button>
+  </div>
+  </aside>
+</main>
+
+<!-- Receipt Modal -->
+<div id="receiptModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="receiptTitle" aria-describedby="receiptDesc" tabindex="-1">
+  <div id="receiptContent" tabindex="0">
+    <h2 id="receiptTitle">WAKTU SEDUH</h2>
+    <div id="receiptHeader">
+      <div>No. Meja: <span id="receiptTable">-</span></div>
+      <div>Kasir: <span id="receiptCashier">-</span></div>
+      <div>Waktu: <span id="datetime">-</span></div>
+        <div>Tanggal: <span id="tanggalWaktu">-</span></div>
+      <div>------------------------------------</div>
+    </div>
+    <table id="itemsTable" aria-describedby="receiptDesc" role="list">
+      <thead>
+        <tr>
+          <th class="item">Item</th><th class="qty">Qty</th><th class="price">Harga</th><th class="total">Total</th>
+        </tr>
+      </thead>
+      <tbody id="receiptItems">
+      </tbody>
+    </table>
+    <div id="totals">
+      <div><span>Subtotal</span><span id="receiptSubtotal">Rp 0</span></div>
+      <div><span>Pajak (5%)</span><span id="receiptTax">Rp 0</span></div>
+      <div class="font-bold text-lg"><span>Total</span><span id="receiptTotal">Rp 0</span></div>
+    </div>
+    <div id="receiptFooter">
+      <div>------------------------------------</div>
+      <div>Terima kasih atas kunjungan Anda!</div>
+    </div>
+    <div id="printCloseButtons">
+      <button id="printBtn" type="button"><i class="fas fa-print"></i> Cetak</button>
+      <button id="closeBtn" type="button"><i class="fas fa-times"></i> Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- JavaScript Eksternal -->
+<script src="assets/js/script.js"></script>
+<script src="assets/js/receipt.js" type="module"></script>
+</body>
+</html>

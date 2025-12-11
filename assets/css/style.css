@@ -1,0 +1,206 @@
+body {
+    font-family: 'Times New Roman', serif;
+    font-size: 16px;
+    }
+span {
+    font-size: 16px;
+    }
+/* Fade up animation */
+@keyframes fadeUp {
+    0% {
+    opacity: 0;
+    transform: translateY(10px);
+    }
+    100% {
+    opacity: 1;
+    transform: translateY(0);
+    }
+}
+.fade-up {
+    animation: fadeUp 0.5s ease forwards;
+}
+
+/* Receipt modal background overlay */
+#receiptModal {
+  background: rgba(0,0,0,0.6);
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+#receiptModal.hidden {
+  display: none;
+}
+
+/* Receipt container */
+#receiptContent {
+  background: white;
+  width: 420px; /* typical receipt width */
+  padding: 1.5rem;
+  border-radius: 12px;
+  font-family: monospace, "Courier New", monospace;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+  max-height: 90vh;
+  overflow-y: auto;
+  color: #222;
+  outline: none;
+}
+
+#receiptContent h2 {
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: 2px;
+  text-align: center;
+  color: #b80000;
+}
+
+#receiptHeader, #receiptFooter {
+  text-align: center;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  color: #555;
+  line-height: 1.25;
+}
+
+#itemsTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+#itemsTable th, #itemsTable td {
+  border-bottom: 1px dashed #aaa;
+  padding: 0.3rem 0.2rem;
+  font-size: 0.85rem;
+}
+
+#itemsTable th {
+  text-align: center;
+  border-bottom: 2px solid #b80000;
+}
+
+#itemsTable th.item {
+  width: 25px;
+  text-align: left;
+}
+
+#itemsTable td.qty {
+  width: 25px;
+  text-align: center;
+}
+
+#itemsTable td.price, #itemsTable td.total {
+  width: 70px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+#totals {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+#totals div {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.15rem;
+}
+
+#printCloseButtons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+#printCloseButtons button {
+  padding: 0.5rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  font-size: 0.9rem;
+  transition: background-color 0.3s ease;
+}
+
+#printBtn {
+  background-color: #b80000;
+  color: white;
+}
+
+#printBtn:hover {
+  background-color: #a10000;
+}
+
+#closeBtn {
+  background-color: #cccccc;
+  color: #222;
+}
+
+#closeBtn:hover {
+  background-color: #999999;
+}
+
+/* Print media */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #receiptContent, #receiptContent * {
+    visibility: visible;
+  }
+  #receiptContent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 320px;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0.5rem;
+  }
+  #printCloseButtons {
+    display: none;
+  }
+}
+
+#backToHomeBtn {
+  background-color: #b80000;
+  color: #ffff;
+  padding: 0.5rem 1.2rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 135%;
+}
+
+#backToHomeBtn:hover {
+  background-color: #a10000;
+}
+
+/* tampilan waktu & tnggal */
+h2 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+.datetime {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 15px;
+}
+th, td {
+  border: 1px solid #333;
+  padding: 8px;
+  text-align: left;
+}
+th {
+  background-color: #ddd;
+}
